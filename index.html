@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--created by Devery Dickson @deverydickson deverydickson.com-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>award a medal!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <h1>make a medal to send to someone!</h1>
+    <h2>do they deserve gold, silver, or bronze?</h2>
+
+    <div class="medal" id="medal">
+      <img class="medal-ribbon" alt="">
+      <div class="medal-disc">
+        <img class="medal-obverse" alt="">
+        <img class="medal-decoration" alt="">
+        <div class="medal-text"></div>
+      </div>
+    </div>
+
+    <div class="picker" data-key="ribbon">
+      <button type="button" class="prev" aria-label="Previous ribbon">&#8592;</button>
+      <span class="label">ribbon</span>
+      <button type="button" class="next" aria-label="Next ribbon">&#8594;</button>
+      <span class="count"></span>
+    </div>
+
+    <div class="picker" data-key="obverse">
+      <button type="button" class="prev" aria-label="Previous obverse">&#8592;</button>
+      <span class="label">medal</span>
+      <button type="button" class="next" aria-label="Next obverse">&#8594;</button>
+      <span class="count"></span>
+    </div>
+
+    <div class="picker" data-key="decoration">
+      <button type="button" class="prev" aria-label="Previous decoration">&#8592;</button>
+      <span class="label">decoration</span>
+      <button type="button" class="next" aria-label="Next decoration">&#8594;</button>
+      <span class="count"></span>
+    </div>
+
+    <div class="text-row">
+      <input id="text-input" type="text" placeholder="enter medal text" autocomplete="off">
+    </div>
+
+    <div class="text-row">
+      <input id="recipient-input" type="text" placeholder="enter recipient's name" autocomplete="off">
+    </div>
+
+    <div class="text-row">
+      <input id="sender-name-input" type="text" placeholder="enter your name" autocomplete="off">
+    </div>
+
+    <div class="actions">
+      <button type="button" id="save-btn" class="primary">award the medal!</button>
+    </div>
+
+    <div class="share-box" id="share-box" hidden>
+      <input id="share-link" type="text" readonly>
+      <div class="buttons">
+        <button type="button" id="copy-btn">Copy link</button>
+        <button type="button" style="display: none;" id="share-btn" hidden>Share…</button>
+      </div>
+      <p class="status" id="status"></p>
+    </div>
+
+    <div class="credit">
+      <p>created by Devery Dickson</p>
+    </div>
+  </main>
+
+  <script src="medal.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

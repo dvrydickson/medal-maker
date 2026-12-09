@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>medal 4 you</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+  <h1>you are being awarded a medal!</h1>
+  <h2 id="title"></h2>
+
+  <button type="button" id="reveal-btn" class="reveal-btn">reveal your medal</button>
+
+  <div class="medal" id="medal" hidden>
+    <img class="medal-ribbon" alt="">
+    <div class="medal-disc">
+      <img class="medal-obverse" alt="">
+      <img class="medal-decoration" alt="">
+      <div class="medal-text"></div>
+    </div>
+  </div>
+
+  <p class="view-note" id="view-note" hidden><a href="index.html">make your own</a></p>
+</main>
+
+<script src="medal.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const medal = document.getElementById("medal");
+  const revealBtn = document.getElementById("reveal-btn");
+  const viewNote = document.getElementById("view-note");
+  const audio = new Audio("assets/applause.wav");
+  
+
+const state = stateFromParams(params);
+renderMedal(medal, state);
+
+const title = document.getElementById("title");
+if (state.recipient && state.sender) {
+  title.textContent = `to: ${state.recipient}! from: ${state.sender}`;
+} else if (state.sender) {
+  title.textContent = `from: ${state.sender}`;
+} else if (state.recipient) {
+  title.textContent = `to: ${state.recipient}`;
+}
+
+  revealBtn.addEventListener("click", () => {
+    audio.play();
+    revealBtn.hidden = true;
+    medal.hidden = false;
+    medal.classList.add("revealed");
+    viewNote.hidden = false;
+    confetti();
+  });
+  
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+
+</body>
+</html>
