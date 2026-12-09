@@ -227,3 +227,11 @@ h2 {
   margin-bottom: 50px;
 }
 }
+
+@media (max-width: 768px) {
+  .credit {
+    position: static !important;
+    text-align: center;
+    padding: 20px 0;
+  }
+}
